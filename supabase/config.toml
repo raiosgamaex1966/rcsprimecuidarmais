@@ -1,0 +1,19 @@
+project_id = "SEU_PROJECT_ID"
+
+[functions.cm-workspace]
+verify_jwt = false
+
+[functions.cm-care]
+verify_jwt = false
+
+[functions.cm-media]
+verify_jwt = false
+
+[functions.cm-evolution]
+verify_jwt = false
+
+[functions.cm-ai]
+verify_jwt = false
+
+[functions.cm-webhook-evolution]
+verify_jwt = false

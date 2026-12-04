@@ -1,0 +1,8 @@
+{
+  "name": "RCS Prime Cuidar + — Cuidado Sênior & Gestão de Medicamentos",
+  "description": "Plataforma acessível de acompanhamento remoto para idosos, familiares e cuidadores: controle de medicamentos, receitas, consultas, hidratação, relatórios clínicos, botões de emergência (Família, SAMU 192 e Bombeiros 193) e automação WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

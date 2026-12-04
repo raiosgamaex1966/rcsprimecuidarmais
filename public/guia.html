@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light" data-care-mode="senior">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia de Uso — RCS Prime Cuidar +</title>
+    <meta
+      name="description"
+      content="Guia interativo completo para famílias, cuidadores e idosos utilizarem o RCS Prime Cuidar + no dia a dia."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&family=Urbanist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ebebe8;
+        --card: #f7f7f4;
+        --card-2: #efefe9;
+        --noir: #171a19;
+        --noir-ink: #f7f7f4;
+        --ink: #171a19;
+        --ink-2: #3a403d;
+        --ink-3: #68706c;
+        --line: rgba(23, 26, 25, 0.1);
+        --line-2: rgba(23, 26, 25, 0.18);
+        --accent: #226a5a;
+        --accent-soft: #dce8e2;
+        --bad: #c92a2a;
+        --bad-soft: #fbe5e5;
+        --tile-mint: #dce8e2;
+        --tile-sand: #ebe5d3;
+        --tile-lav: #e4dff0;
+        --tile-peach: #f2e2dc;
+        --scroll-track: #e1e1dc;
+        --scroll-thumb: #b4b9b4;
+        --scroll-thumb-hover: #8b948e;
+        --base-font: 18px;
+      }
+
+      html[data-theme="dark"] {
+        --bg: #101312;
+        --card: #171b1a;
+        --card-2: #1f2523;
+        --noir: #f5f5f2;
+        --noir-ink: #101312;
+        --ink: #f3f4f2;
+        --ink-2: #c9d0cc;
+        --ink-3: #929c97;
+        --line: rgba(243, 244, 242, 0.1);
+        --line-2: rgba(243, 244, 242, 0.18);
+        --accent: #218062;
+        --accent-soft: rgba(33, 128, 98, 0.22);
+        --bad: #f87171;
+        --bad-soft: rgba(248, 113, 113, 0.16);
+        --tile-mint: #182723;
+        --tile-sand: #26231a;
+        --tile-lav: #221f2c;
+        --tile-peach: #2b1f1c;
+        --scroll-track: #141817;
+        --scroll-thumb: #313b38;
+        --scroll-thumb-hover: #475651;
+      }
+
+      html[data-care-mode="caregiver"] {
+        --base-font: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+        scrollbar-width: thin;
+        scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+      }
+
+      *::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      *::-webkit-scrollbar-track {
+        background: var(--scroll-track);
+        border-radius: 999px;
+      }
+      *::-webkit-scrollbar-thumb {
+        background: var(--scroll-thumb);
+        border-radius: 999px;
+        border: 2px solid var(--scroll-track);
+      }
+      *::-webkit-scrollbar-thumb:hover {
+        background: var(--scroll-thumb-hover);
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: var(--base-font);
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Urbanist", system-ui, -apple-system, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1, h2, h3, h4, .font-display {
+        font-family: "Outfit", system-ui, sans-serif;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+
+      code, .mono {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.9em;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(12px);
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.85rem 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: var(--accent);
+        color: #fff;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--line-2);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 14px;
+        min-height: 44px;
+        padding: 0.5rem 0.95rem;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      }
+
+      .btn:hover {
+        background: var(--card-2);
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        border-color: transparent;
+        color: #ffffff;
+      }
+
+      .btn-accent:hover {
+        filter: brightness(1.06);
+        background: var(--accent);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 4rem;
+      }
+
+      .hero {
+        background: var(--noir);
+        color: var(--noir-ink);
+        border-radius: 28px;
+        padding: clamp(1.75rem, 4vw, 3rem);
+        margin-bottom: 1.5rem;
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.85rem, 4vw, 2.9rem);
+        line-height: 1.1;
+      }
+
+      .hero p {
+        margin: 0;
+        opacity: 0.85;
+        max-width: 68ch;
+        font-size: 1.05rem;
+      }
+
+      .search-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+
+      .search-input {
+        flex: 1 1 280px;
+        min-height: 50px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.1);
+        color: inherit;
+        padding: 0.7rem 1rem;
+        font-size: 1rem;
+        font-family: inherit;
+      }
+
+      html[data-theme="dark"] .search-input {
+        border-color: rgba(16, 19, 18, 0.2);
+        background: rgba(16, 19, 18, 0.08);
+      }
+
+      .search-input::placeholder {
+        color: currentColor;
+        opacity: 0.65;
+      }
+
+      .quick-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .quick-link {
+        text-decoration: none;
+        color: var(--ink-2);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 0.55rem 0.9rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+      }
+
+      .quick-link:hover {
+        background: var(--accent);
+        color: #fff;
+        border-color: transparent;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 1.15rem;
+      }
+
+      .section-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: clamp(1.25rem, 2.5vw, 2rem);
+        margin-bottom: 1.25rem;
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 0.25rem 0.65rem;
+        border-radius: 10px;
+      }
+
+      .tile {
+        border-radius: 20px;
+        padding: 1.15rem 1.25rem;
+        border: 1px solid var(--line);
+      }
+
+      .tile-mint { background: var(--tile-mint); }
+      .tile-sand { background: var(--tile-sand); }
+      .tile-lav { background: var(--tile-lav); }
+      .tile-peach { background: var(--tile-peach); }
+      .tile-danger {
+        background: var(--bad-soft);
+        border-color: color-mix(in srgb, var(--bad) 30%, transparent);
+      }
+
+      .tile h3 {
+        font-size: 1.12rem;
+        margin-bottom: 0.45rem;
+      }
+
+      .tile p, .tile li {
+        margin: 0.35rem 0;
+        color: var(--ink-2);
+        font-size: 0.96rem;
+      }
+
+      ul.steps {
+        margin: 0.6rem 0 0;
+        padding-left: 1.25rem;
+        display: grid;
+        gap: 0.45rem;
+      }
+
+      details.faq {
+        background: var(--card-2);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 0.95rem 1.1rem;
+        margin-top: 0.75rem;
+      }
+
+      details.faq summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-family: "Outfit", sans-serif;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      details.faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.faq[open] summary {
+        color: var(--accent);
+        margin-bottom: 0.6rem;
+      }
+
+      .flow-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 0.85rem;
+        margin-top: 1rem;
+      }
+
+      .flow-node {
+        background: var(--card-2);
+        border: 1px solid var(--line-2);
+        border-radius: 18px;
+        padding: 1rem;
+      }
+
+      .flow-node strong {
+        display: block;
+        font-family: "Outfit", sans-serif;
+        margin-bottom: 0.35rem;
+      }
+
+      .empty-search {
+        display: none;
+        text-align: center;
+        padding: 2rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        color: var(--ink-3);
+      }
+
+      footer {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        color: var(--ink-3);
+        font-size: 0.92rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./">
+          <div class="brand-mark">C+</div>
+          <div>
+            <div class="font-display" style="font-weight: 700; font-size: 1.15rem; line-height: 1.1">
+              RCS Prime Cuidar +
+            </div>
+            <div style="font-size: 0.8rem; color: var(--ink-3)">Guia Interativo de Uso</div>
+          </div>
+        </a>
+
+        <div class="controls">
+          <button id="toggleFontBtn" class="btn" type="button">Letras Grandes: Ativo</button>
+          <button id="toggleThemeBtn" class="btn" type="button">Modo Escuro</button>
+          <a class="btn btn-accent" href="./#/dashboard">Voltar ao Aplicativo</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero cm-reveal">
+        <h1>Manual Prático de Cuidado Sênior e Acompanhamento Remoto</h1>
+        <p>
+          Tudo o que idosos, familiares e cuidadores particulares precisam para organizar medicamentos,
+          receitas, consultas, consumo de água, alertas de emergência e notificações via WhatsApp.
+        </p>
+        <div class="search-wrap">
+          <input
+            id="guideSearch"
+            type="search"
+            class="search-input"
+            placeholder="Buscar assunto neste guia (ex: SAMU, receita, água, WhatsApp, PDF...)"
+            aria-label="Buscar assunto no guia"
+          />
+        </div>
+      </section>
+
+      <nav class="quick-nav cm-reveal" aria-label="Atalhos das seções do guia">
+        <a class="quick-link" href="#acesso">1. Acesso e Modo Sênior</a>
+        <a class="quick-link" href="#emergencia">2. Botões de Emergência</a>
+        <a class="quick-link" href="#medicamentos">3. Medicamentos</a>
+        <a class="quick-link" href="#receitas">4. Receitas Médicas</a>
+        <a class="quick-link" href="#consultas">5. Consultas</a>
+        <a class="quick-link" href="#agua">6. Água e Bem-Estar</a>
+        <a class="quick-link" href="#relatorios">7. Relatório para Consulta</a>
+        <a class="quick-link" href="#whatsapp">8. Central WhatsApp e IA</a>
+      </nav>
+
+      <div id="emptySearch" class="empty-search">
+        Nenhum tópico encontrado para essa busca. Tente palavras como <strong>medicamento</strong>,
+        <strong>SAMU</strong>, <strong>receita</strong>, <strong>água</strong> ou <strong>WhatsApp</strong>.
+      </div>
+
+      <!-- 1. Acesso e Acessibilidade -->
+      <article id="acesso" class="section-card cm-reveal" data-searchable="acesso login tela do idoso painel do tutor pin acessibilidade voz alto contraste letras gigantes">
+        <div class="section-header">
+          <h2>1. Duas Áreas Separadas: Tela do Idoso e Painel do Tutor</h2>
+          <span class="section-num">INCLUSÃO</span>
+        </div>
+        <div class="grid-2">
+          <div class="tile tile-mint">
+            <h3>Tela Fácil do Idoso (<code>/#/idoso</code>)</h3>
+            <p>
+              Feita especialmente para idosos e pessoas com baixa visão ou dificuldade motora: botões
+              gigantes, linguagem simples sem termos técnicos, <strong>leitura em voz alta (Ouvir)</strong>,
+              ajuste de letra em 3 tamanhos (<strong>A / A+ / A++</strong>) e <strong>Alto Contraste</strong>.
+            </p>
+          </div>
+          <div class="tile tile-sand">
+            <h3>Painel do Tutor e Cuidador (<code>/#/tutor/dashboard</code>)</h3>
+            <p>
+              Área completa para familiares e cuidadores cadastrarem remédios, anexarem receitas,
+              gerarem relatórios para o médico e configurarem alertas no WhatsApp — protegida por
+              <strong>código PIN numérico</strong> para evitar toques acidentais.
+            </p>
+          </div>
+        </div>
+        <ul class="steps">
+          <li><strong>Da Tela do Idoso para o Tutor:</strong> toque em <strong>Tutor 🔒</strong> no topo e digite o código PIN (na demonstração, o código padrão é <code>1234</code>).</li>
+          <li><strong>Do Painel do Tutor para o Idoso:</strong> toque em <strong>Tela do Idoso</strong> no topo para entregar o celular ou tablet pronto ao idoso.</li>
+          <li><strong>Acessibilidade personalizada por idoso:</strong> em <strong>Configurações</strong>, o tutor pode definir tamanho da letra, alto contraste, leitura por voz, redução de animações e tamanho do copo de água.</li>
+        </ul>
+      </article>
+
+      <!-- 2. Emergência -->
+      <article id="emergencia" class="section-card cm-reveal" data-searchable="emergencia samu 192 bombeiros 193 familia cuidador ligar alerta socorro">
+        <div class="section-header">
+          <h2>2. Botões de Emergência: Família, SAMU 192 e Bombeiros 193</h2>
+          <span class="section-num" style="background: var(--bad-soft); color: var(--bad)">URGÊNCIA</span>
+        </div>
+        <p style="margin-top: 0; color: var(--ink-2)">
+          Os três botões de socorro ficam em destaque no topo do Painel Inicial e também na página
+          <strong>Emergência &amp; Cuidadores</strong>, sempre grandes e fáceis de acionar.
+        </p>
+        <div class="grid-2">
+          <div class="tile tile-peach">
+            <h3>Chamar Família / Cuidador</h3>
+            <p>
+              Abre uma confirmação rápida com o telefone direto do cuidador principal e dispara um alerta
+              imediato registrando o chamado para toda a rede de cuidadores cadastrada.
+            </p>
+          </div>
+          <div class="tile tile-danger">
+            <h3>SAMU (192) e Bombeiros (193)</h3>
+            <p>
+              Ao tocar em <strong>SAMU 192</strong> ou <strong>Bombeiros 193</strong>, o aplicativo exibe
+              o cartão clínico do idoso (tipo sanguíneo, alergias, condições e instruções), permite iniciar
+              a ligação telefônica direta e avisa simultaneamente os cuidadores.
+            </p>
+          </div>
+        </div>
+        <details class="faq">
+          <summary>Como manter a ficha de emergência sempre completa?</summary>
+          <p style="margin: 0; color: var(--ink-2)">
+            Acesse <strong>Configurações</strong> para preencher Tipo Sanguíneo, Alergias, Condições
+            Crônicas, Plano de Saúde e Instruções para o Socorrista. Em <strong>Emergência &amp; Cuidadores</strong>,
+            mantenha os telefones da família e de cuidadores particulares atualizados com DDD.
+          </p>
+        </details>
+      </article>
+
+      <!-- 3. Medicamentos -->
+      <article id="medicamentos" class="section-card cm-reveal" data-searchable="medicamentos remedios tomei agora dose horario estoque foto caixa adesao">
+        <div class="section-header">
+          <h2>3. Controle de Medicamentos e Confirmação Remota</h2>
+          <span class="section-num">MEDICAMENTOS</span>
+        </div>
+        <div class="grid-2">
+          <div class="tile tile-mint">
+            <h3>Botão "Tomei Agora" em Um Toque</h3>
+            <p>
+              O idoso ou cuidador confirma cada dose do dia com um clique grande em <strong>Tomei Agora</strong>
+              ou registra <strong>Não tomou</strong>. A adesão diária e o estoque de comprimidos atualizam
+              imediatamente para quem acompanha de longe.
+            </p>
+          </div>
+          <div class="tile tile-lav">
+            <h3>Cadastro Completo e Foto da Embalagem</h3>
+            <p>
+              Cadastre nome, dosagem, horários (ex: <code>08:00, 20:00</code>), instruções de uso,
+              quantidade em estoque e anexe a foto da caixa ou cartela para evitar trocas de remédio.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Receitas -->
+      <article id="receitas" class="section-card cm-reveal" data-searchable="receitas medicas upload foto pdf documento crm validade cofre">
+        <div class="section-header">
+          <h2>4. Cofre de Receitas Médicas (Upload de Foto ou PDF)</h2>
+          <span class="section-num">DOCUMENTOS</span>
+        </div>
+        <p style="margin-top: 0; color: var(--ink-2)">
+          Guarde receitas de uso contínuo, laudos e pedidos de exame em um só lugar para nunca perder o
+          documento na hora de ir à farmácia ou à consulta.
+        </p>
+        <ul class="steps">
+          <li>Clique em <strong>Nova Receita</strong> e informe título, médico, CRM, data de emissão e validade.</li>
+          <li>Anexe diretamente uma foto (JPG, PNG, WebP) ou arquivo PDF de até 10 MB.</li>
+          <li>Consulte rapidamente receitas com validade próxima do vencimento e abra o arquivo anexado quando precisar.</li>
+        </ul>
+      </article>
+
+      <!-- 5. Consultas -->
+      <article id="consultas" class="section-card cm-reveal" data-searchable="consultas medicas agenda retorno preparo acompanhante especialidade">
+        <div class="section-header">
+          <h2>5. Agenda de Consultas Médicas</h2>
+          <span class="section-num">AGENDA</span>
+        </div>
+        <ul class="steps">
+          <li>Cadastre especialidade, nome do médico, clínica/endereço, data e hora, acompanhante responsável e notas de preparo (como jejum ou exames a levar).</li>
+          <li>Após a consulta, marque como <strong>Concluída</strong> e registre as orientações médicas de retorno no histórico do paciente.</li>
+        </ul>
+      </article>
+
+      <!-- 6. Água e Bem-Estar -->
+      <article id="agua" class="section-card cm-reveal" data-searchable="agua hidratacao copo meta ml pressao arterial glicemia bem-estar humor sintomas">
+        <div class="section-header">
+          <h2>6. Consumo de Água e Diário de Bem-Estar</h2>
+          <span class="section-num">HIDRATAÇÃO</span>
+        </div>
+        <div class="grid-2">
+          <div class="tile tile-mint">
+            <h3>Registro Rápido de Água</h3>
+            <p>
+              Botões grandes de <strong>+200 ml</strong>, <strong>+250 ml</strong>, <strong>+300 ml</strong>
+              e <strong>+500 ml</strong> acompanham a meta diária de hidratação com gráfico de progresso em
+              tempo real e histórico dos últimos dias.
+            </p>
+          </div>
+          <div class="tile tile-sand">
+            <h3>Pressão, Glicemia e Necessidades</h3>
+            <p>
+              Registre como o idoso está se sentindo (humor), pressão arterial (ex: <code>120/80</code>),
+              glicemia (mg/dL), sintomas e necessidades do dia (como repor remédio ou auxílio físico).
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Relatórios -->
+      <article id="relatorios" class="section-card cm-reveal" data-searchable="relatorio consulta medico imprimir pdf csv periodo 7 15 30 dias">
+        <div class="section-header">
+          <h2>7. Relatório Clínico para Levar à Consulta</h2>
+          <span class="section-num">CONSULTA</span>
+        </div>
+        <p style="margin-top: 0; color: var(--ink-2)">
+          Gere um resumo organizado por período (<strong>7, 15 ou 30 dias</strong>) contendo ficha clínica,
+          taxa de adesão aos medicamentos, consumo médio de água, medições de bem-estar e histórico de consultas.
+        </p>
+        <ul class="steps">
+          <li>Clique em <strong>Imprimir / Salvar PDF</strong> para gerar uma versão limpa e formatada especialmente para folha A4.</li>
+          <li>Clique em <strong>Exportar CSV</strong> para baixar os registros tabulados para planilhas ou prontuários.</li>
+        </ul>
+      </article>
+
+      <!-- 8. Central WhatsApp & IA -->
+      <article id="whatsapp" class="section-card cm-reveal" data-searchable="whatsapp evolution api antiban disparo em lote eventos assistente ia openai fluxo 5 nos simulador">
+        <div class="section-header">
+          <h2>8. Central WhatsApp, Proteção Anti-Ban e Assistente IA</h2>
+          <span class="section-num">COMUNICAÇÃO</span>
+        </div>
+        <p style="margin-top: 0; color: var(--ink-2)">
+          Conecte sua instância existente da Evolution API (v1 ou v2) em modo somente leitura para listar
+          instâncias, automatizar avisos à família e usar o assistente de cuidados com base de conhecimento.
+        </p>
+
+        <div class="grid-2" style="margin-top: 0.75rem">
+          <div class="tile tile-mint">
+            <h3>Conexão Segura &amp; Anti-Ban (7 Camadas)</h3>
+            <p>
+              A chave da API nunca fica exposta no navegador. O envio respeita sanitização de telefone
+              brasileiro, delay aleatório configurável, pausa por lote, limite por hora/dia, horário
+              comercial, variação Spintax e opção de pausar ou cancelar disparos em andamento.
+            </p>
+          </div>
+          <div class="tile tile-lav">
+            <h3>Disparos Automáticos por Evento</h3>
+            <p>
+              Configure templates personalizados para avisar cuidadores quando um medicamento for tomado,
+              quando uma dose atrasar, quando uma consulta se aproximar ou em caso de alerta de emergência.
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.25rem; font-size: 1.05rem">Fluxo WhatsApp IA (5 Nós) e Simulador</h3>
+        <div class="flow-grid">
+          <div class="flow-node">
+            <strong>1. Gatilho</strong>
+            <span style="font-size: 0.9rem; color: var(--ink-3)">Recebe a mensagem recebida pelo webhook.</span>
+          </div>
+          <div class="flow-node">
+            <strong>2. Filtro</strong>
+            <span style="font-size: 0.9rem; color: var(--ink-3)">Bloqueia grupos, mensagens próprias e aplica debounce.</span>
+          </div>
+          <div class="flow-node">
+            <strong>3. Contexto</strong>
+            <span style="font-size: 0.9rem; color: var(--ink-3)">Carrega remédios, consultas, histórico e base de conhecimento.</span>
+          </div>
+          <div class="flow-node">
+            <strong>4. Agente IA</strong>
+            <span style="font-size: 0.9rem; color: var(--ink-3)">Gera resposta humanizada e pode registrar ações de cuidado.</span>
+          </div>
+          <div class="flow-node">
+            <strong>5. Resposta</strong>
+            <span style="font-size: 0.9rem; color: var(--ink-3)">Aplica presença digitando e responde via Evolution API.</span>
+          </div>
+        </div>
+
+        <details class="faq">
+          <summary>Posso testar o Assistente IA antes de conectar o WhatsApp?</summary>
+          <p style="margin: 0; color: var(--ink-2)">
+            Sim! Na aba <strong>Fluxo IA &amp; Simulador</strong> dentro de <strong>WhatsApp &amp; Assistente IA</strong>,
+            você pode conversar em tempo real com o assistente usando os dados reais do idoso selecionado
+            e cadastrar orientações personalizadas na <strong>Base de Conhecimento</strong>.
+          </p>
+        </details>
+      </article>
+
+      <footer>
+        <span>RCS Prime Cuidar + · Guia Interativo de Cuidado Sênior</span>
+        <a class="btn" href="./#/dashboard">Abrir Aplicativo</a>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var themeBtn = document.getElementById("toggleThemeBtn");
+        var fontBtn = document.getElementById("toggleFontBtn");
+        var searchInput = document.getElementById("guideSearch");
+        var sections = Array.prototype.slice.call(document.querySelectorAll("article[data-searchable]"));
+        var emptyEl = document.getElementById("emptySearch");
+
+        function syncLabels() {
+          var isDark = root.getAttribute("data-theme") === "dark";
+          var isSenior = root.getAttribute("data-care-mode") !== "caregiver";
+          themeBtn.textContent = isDark ? "Modo Claro" : "Modo Escuro";
+          fontBtn.textContent = isSenior ? "Letras Grandes: Ativo" : "Letras Grandes: Padrão";
+        }
+
+        try {
+          var savedTheme = localStorage.getItem("cm_theme_mode");
+          if (savedTheme === "dark" || savedTheme === "light") {
+            root.setAttribute("data-theme", savedTheme);
+          }
+          var savedMode = localStorage.getItem("cm_care_display_mode");
+          if (savedMode === "senior" || savedMode === "caregiver") {
+            root.setAttribute("data-care-mode", savedMode);
+          }
+        } catch (e) {}
+        syncLabels();
+
+        themeBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("cm_theme_mode", next); } catch (e) {}
+          syncLabels();
+        });
+
+        fontBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-care-mode") === "caregiver" ? "senior" : "caregiver";
+          root.setAttribute("data-care-mode", next);
+          try { localStorage.setItem("cm_care_display_mode", next); } catch (e) {}
+          syncLabels();
+        });
+
+        searchInput.addEventListener("input", function () {
+          var query = (searchInput.value || "").trim().toLowerCase();
+          var visible = 0;
+          sections.forEach(function (sec) {
+            var haystack = (sec.getAttribute("data-searchable") + " " + sec.textContent).toLowerCase();
+            var match = !query || haystack.indexOf(query) !== -1;
+            sec.style.display = match ? "" : "none";
+            if (match) visible++;
+          });
+          emptyEl.style.display = visible === 0 ? "block" : "none";
+        });
+
+        if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          window.gsap.from(".cm-reveal", {
+            y: 22,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.06,
+            ease: "power3.out",
+            clearProps: "transform,opacity"
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
